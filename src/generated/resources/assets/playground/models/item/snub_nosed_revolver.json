@@ -1,0 +1,6 @@
+{
+  "parent": "playground:item/handheld_gun",
+  "textures": {
+    "layer0": "playground:item/snub_nosed_revolver"
+  }
+}

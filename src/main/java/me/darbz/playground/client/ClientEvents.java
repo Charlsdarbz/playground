@@ -1,0 +1,104 @@
+package me.darbz.playground.client;
+
+import com.zigythebird.playeranim.animation.PlayerAnimationController;
+import com.zigythebird.playeranim.api.PlayerAnimationFactory;
+import com.zigythebird.playeranimcore.api.firstPerson.FirstPersonConfiguration;
+import com.zigythebird.playeranimcore.api.firstPerson.FirstPersonMode;
+import com.zigythebird.playeranimcore.enums.PlayState;
+import me.darbz.playground.Config;
+import me.darbz.playground.Playground;
+import me.darbz.playground.PlaygroundClient;
+import me.darbz.playground.client.entity.GrenadeEntityRenderer;
+import me.darbz.playground.client.entity.TestEntityRenderer;
+import me.darbz.playground.client.entity.ThrownRubySwordRenderer;
+import me.darbz.playground.client.particle.FlashParticle;
+import me.darbz.playground.entity.ModEntities;
+import me.darbz.playground.particle.ModParticles;
+import me.darbz.playground.tests.ObjectiveHUD;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.resources.Identifier;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
+import net.neoforged.neoforge.client.event.RenderGuiEvent;
+
+@EventBusSubscriber(modid = Playground.MODID, value = Dist.CLIENT)
+public class ClientEvents {
+
+    public static final Identifier LAYER = Identifier.fromNamespaceAndPath(Playground.MODID, "weapon_poses");
+
+    @SubscribeEvent
+    public static void onClientSetup(FMLClientSetupEvent event) {
+        // Some client setup code
+        Playground.LOGGER.info("HELLO FROM CLIENT SETUP");
+        Playground.LOGGER.info("MINECRAFT NAME >> {}", Minecraft.getInstance().getUser().getName());
+        event.enqueueWork(() -> {
+            PlayerAnimationFactory.ANIMATION_DATA_FACTORY.registerFactory(
+                    LAYER,
+                    1500,
+                    player -> {
+                        PlayerAnimationController controller = new PlayerAnimationController(
+                                player,
+                                (animationController, state, animSetter) -> PlayState.CONTINUE
+                        );
+
+                        controller.setFirstPersonMode(FirstPersonMode.THIRD_PERSON_MODEL);
+
+                        controller.setFirstPersonConfiguration(
+                                new FirstPersonConfiguration(true, true, true, true, false)
+                        );
+                        return controller;
+                    }
+            );
+
+        });
+
+    }
+
+    @SubscribeEvent
+    public static void onRegisterParticleProviders(RegisterParticleProvidersEvent event) {
+        event.registerSpriteSet(ModParticles.GUNSHOT.get(), FlashParticle.GunshotFactory::new);
+        event.registerSpriteSet(ModParticles.EXPLOSION.get(), FlashParticle.ExplosionFactory::new);
+        event.registerSpriteSet(ModParticles.BIG_EXPLOSION.get(), FlashParticle.BigExplosionFactory::new);
+    }
+
+    @SubscribeEvent
+    public static void registerEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(ModEntities.TEST_ENTITY.get(), TestEntityRenderer::new);
+        event.registerEntityRenderer(ModEntities.GRENADE_ENTITY.get(), GrenadeEntityRenderer::new);
+        event.registerEntityRenderer(ModEntities.THROWN_RUBY_SWORD.get(), ThrownRubySwordRenderer::new);
+    }
+
+    @SubscribeEvent
+    public static void onRenderGui(RenderGuiEvent.Post event) {
+        Minecraft mc = Minecraft.getInstance();
+        int mouseX = (int) mc.mouseHandler.getScaledXPos(mc.getWindow());
+        int mouseY = (int) mc.mouseHandler.getScaledYPos(mc.getWindow());
+        render(event.getGuiGraphics(), mouseX, mouseY);
+        ObjectiveHUD.render(event.getGuiGraphics(), mouseX, mouseY);
+    }
+
+
+
+    @SubscribeEvent
+    public static void onClientTick(ClientTickEvent.Post event) {
+        PlaygroundClient.tickCounter++;
+    }
+
+    public static void render(GuiGraphics graphics, int mouseX, int mouseY) {
+        graphics.blit(
+                RenderPipelines.GUI_TEXTURED,
+                Identifier.withDefaultNamespace("textures/block/diamond_block.png"),
+                (int) Config.X.get(), (int) Config.Y.get(),
+                0, 0,
+                Config.WIDTH.get(), Config.HEIGHT.get(),
+                Config.WIDTH.get(), Config.HEIGHT.get()
+        );
+    }
+}

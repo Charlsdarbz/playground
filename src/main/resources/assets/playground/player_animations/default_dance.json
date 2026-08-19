@@ -1,0 +1,144 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "default_dance": {
+      "animation_length": 1.0,
+      "loop": true,
+      "player_animation_library": { "name": "default_dance" },
+
+      "_comment": [
+        "The 'default dance' / Poison-style shuffle, as a 1.0s two-beat loop (~120bpm).",
+        "Beats land on 0.0 and 0.5: body drops, arms swap, weight shifts to the other foot.",
+        "The arms alternate a big forward/up pump - the Minecraft rig has no elbows, so",
+        "the bent-forearm swim of the real routine is approximated with the upper arms.",
+        "",
+        "Rig notes carried over from ground_throw.json:",
+        "* 'torso' pivots at the NECK, so its pitch stays small (<=7 deg) and the legs",
+        "  carry a matching z offset - otherwise the waist separates from the legs.",
+        "* 'body' is renderer-level and moves the whole model, so it carries the bounce.",
+        "* head values are absolute; the head does not inherit the torso twist.",
+        "Easing is asymmetric on purpose: easeinquad accelerating down into each beat,",
+        "easeoutsine on the rise, which is what gives it the bounce instead of a float."
+      ],
+
+      "bones": {
+        "body": {
+          "rotation": {
+            "0.0":   { "vector": [6, -7, 5] },
+            "0.25":  { "vector": [2, 0, 0],    "easing": "easeoutsine" },
+            "0.5":   { "vector": [6, 7, -5],   "easing": "easeinquad" },
+            "0.75":  { "vector": [2, 0, 0],    "easing": "easeoutsine" },
+            "1.0":   { "vector": [6, -7, 5],   "easing": "easeinquad" }
+          },
+          "position": {
+            "0.0":   { "vector": [0.9, -1.3, 0] },
+            "0.125": { "vector": [0.6, -0.6, 0],  "easing": "easeinoutsine" },
+            "0.25":  { "vector": [0, 0.4, 0],     "easing": "easeoutsine" },
+            "0.375": { "vector": [-0.6, -0.6, 0], "easing": "easeinoutsine" },
+            "0.5":   { "vector": [-0.9, -1.3, 0], "easing": "easeinquad" },
+            "0.625": { "vector": [-0.6, -0.6, 0], "easing": "easeinoutsine" },
+            "0.75":  { "vector": [0, 0.4, 0],     "easing": "easeoutsine" },
+            "0.875": { "vector": [0.6, -0.6, 0],  "easing": "easeinoutsine" },
+            "1.0":   { "vector": [0.9, -1.3, 0],  "easing": "easeinquad" }
+          }
+        },
+
+        "torso": {
+          "rotation": {
+            "0.0":  { "vector": [7, 12, -4] },
+            "0.25": { "vector": [3, 0, 0],    "easing": "easeoutsine" },
+            "0.5":  { "vector": [7, -12, 4],  "easing": "easeinquad" },
+            "0.75": { "vector": [3, 0, 0],    "easing": "easeoutsine" },
+            "1.0":  { "vector": [7, 12, -4],  "easing": "easeinquad" }
+          }
+        },
+
+        "head": {
+          "rotation": {
+            "0.0":   { "vector": [10, -6, 6] },
+            "0.125": { "vector": [4, -3, 3],  "easing": "easeinoutsine" },
+            "0.25":  { "vector": [-2, 0, 0],  "easing": "easeoutsine" },
+            "0.375": { "vector": [4, 3, -3],  "easing": "easeinoutsine" },
+            "0.5":   { "vector": [10, 6, -6], "easing": "easeinquad" },
+            "0.625": { "vector": [4, 3, -3],  "easing": "easeinoutsine" },
+            "0.75":  { "vector": [-2, 0, 0],  "easing": "easeoutsine" },
+            "0.875": { "vector": [4, -3, 3],  "easing": "easeinoutsine" },
+            "1.0":   { "vector": [10, -6, 6], "easing": "easeinquad" }
+          }
+        },
+
+        "right_arm": {
+          "rotation": {
+            "0.0":   { "vector": [-105, -28, 28] },
+            "0.125": { "vector": [-88, -25, 25],  "easing": "easeinoutsine" },
+            "0.25":  { "vector": [-60, -16, 18],  "easing": "easeinoutsine" },
+            "0.375": { "vector": [-32, -10, 13],  "easing": "easeinoutsine" },
+            "0.5":   { "vector": [-12, -6, 10],   "easing": "easeoutquad" },
+            "0.625": { "vector": [-32, -10, 13],  "easing": "easeinoutsine" },
+            "0.75":  { "vector": [-60, -16, 18],  "easing": "easeinoutsine" },
+            "0.875": { "vector": [-88, -25, 25],  "easing": "easeinoutsine" },
+            "1.0":   { "vector": [-105, -28, 28], "easing": "easeoutquad" }
+          }
+        },
+
+        "left_arm": {
+          "rotation": {
+            "0.0":   { "vector": [-12, 6, -10] },
+            "0.125": { "vector": [-32, 10, -13],  "easing": "easeinoutsine" },
+            "0.25":  { "vector": [-60, 16, -18],  "easing": "easeinoutsine" },
+            "0.375": { "vector": [-88, 25, -25],  "easing": "easeinoutsine" },
+            "0.5":   { "vector": [-105, 28, -28], "easing": "easeoutquad" },
+            "0.625": { "vector": [-88, 25, -25],  "easing": "easeinoutsine" },
+            "0.75":  { "vector": [-60, 16, -18],  "easing": "easeinoutsine" },
+            "0.875": { "vector": [-32, 10, -13],  "easing": "easeinoutsine" },
+            "1.0":   { "vector": [-12, 6, -10],   "easing": "easeoutquad" }
+          }
+        },
+
+        "right_leg": {
+          "rotation": {
+            "0.0":  { "vector": [-18, -5, -7] },
+            "0.25": { "vector": [-4, -1, -2],  "easing": "easeoutsine" },
+            "0.5":  { "vector": [12, 3, 3],    "easing": "easeinquad" },
+            "0.75": { "vector": [-4, -1, -2],  "easing": "easeoutsine" },
+            "1.0":  { "vector": [-18, -5, -7], "easing": "easeinquad" }
+          },
+          "position": {
+            "0.0":  { "vector": [0, 1.1, 1.1] },
+            "0.25": { "vector": [0, 0.2, 0.5], "easing": "easeoutsine" },
+            "0.5":  { "vector": [0, 0, 1.1],   "easing": "easeinquad" },
+            "0.75": { "vector": [0, 0.2, 0.5], "easing": "easeoutsine" },
+            "1.0":  { "vector": [0, 1.1, 1.1], "easing": "easeinquad" }
+          }
+        },
+
+        "left_leg": {
+          "rotation": {
+            "0.0":  { "vector": [12, 3, -3] },
+            "0.25": { "vector": [-4, 1, 2],    "easing": "easeoutsine" },
+            "0.5":  { "vector": [-18, 5, 7],   "easing": "easeinquad" },
+            "0.75": { "vector": [-4, 1, 2],    "easing": "easeoutsine" },
+            "1.0":  { "vector": [12, 3, -3],   "easing": "easeinquad" }
+          },
+          "position": {
+            "0.0":  { "vector": [0, 0, 1.1] },
+            "0.25": { "vector": [0, 0.2, 0.5], "easing": "easeoutsine" },
+            "0.5":  { "vector": [0, 1.1, 1.1], "easing": "easeinquad" },
+            "0.75": { "vector": [0, 0.2, 0.5], "easing": "easeoutsine" },
+            "1.0":  { "vector": [0, 0, 1.1],   "easing": "easeinquad" }
+          }
+        },
+
+        "cape": {
+          "rotation": {
+            "0.0":  { "vector": [6, -5, 0] },
+            "0.25": { "vector": [2, 0, 0],   "easing": "easeoutsine" },
+            "0.5":  { "vector": [6, 5, 0],   "easing": "easeinquad" },
+            "0.75": { "vector": [2, 0, 0],   "easing": "easeoutsine" },
+            "1.0":  { "vector": [6, -5, 0],  "easing": "easeinquad" }
+          }
+        }
+      }
+    }
+  }
+}

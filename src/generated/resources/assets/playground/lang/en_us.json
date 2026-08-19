@@ -4,6 +4,8 @@
   "item.playground.snub_nosed_revolver": "Snub Nosed Revolver",
   "item.playground.snub_nosed_revolver_ammo": "Snub Nosed Revolver Ammo",
   "itemGroup.playground": "Example Mod Tab",
+  "key.category.playground.general": "Playground",
+  "key.playground.dance": "Dance",
   "playground.configuration.items": "Item List",
   "playground.configuration.logDirtBlock": "Log Dirt Block",
   "playground.configuration.magicNumber": "Magic Number",

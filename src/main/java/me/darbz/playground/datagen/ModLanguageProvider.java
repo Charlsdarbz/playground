@@ -22,6 +22,9 @@ public class ModLanguageProvider extends LanguageProvider {
         addItem(ModItems.SNUB_NOSED_REVOLVER, "Snub Nosed Revolver");
         addItem(ModItems.SNUB_NOSED_REVOLVER_AMMO, "Snub Nosed Revolver Ammo");
 
+        add("key.category.playground.general", "Playground");
+        add("key.playground.dance", "Dance");
+
         add("playground.configuration.title", "Playground Configs");
         add("playground.configuration.section.playground.common.toml", "Playground Configs");
         add("playground.configuration.section.playground.common.toml.title", "Playground Configs");

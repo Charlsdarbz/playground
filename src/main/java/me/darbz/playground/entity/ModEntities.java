@@ -50,6 +50,20 @@ public class ModEntities {
                             ))
             );
 
+    public static final Supplier<EntityType<ThrownRubyAxe>> THROWN_RUBY_AXE =
+            ENTITY_TYPES.register("thrown_ruby_axe", () ->
+                    EntityType.Builder.<ThrownRubyAxe>of(ThrownRubyAxe::new, MobCategory.MISC)
+                            .noLootTable()
+                            .sized(0.5f, 0.5f)
+                            .eyeHeight(0.13f)
+                            .clientTrackingRange(4)
+                            .updateInterval(20)
+                            .build(ResourceKey.create(
+                                    Registries.ENTITY_TYPE,
+                                    Identifier.fromNamespaceAndPath(Playground.MODID, "thrown_ruby_axe")
+                            ))
+            );
+
     public static void init() {
         Playground.LOGGER.info("Registering entity types for " + Playground.MODID);
     }

@@ -38,5 +38,10 @@ public class ModItems {
             ITEMS.registerItem("ruby_sword",
                     RubySword::new, properties -> properties.stacksTo(1));
 
+    public static final DeferredItem<Item> RUBY_AXE =
+            ITEMS.registerItem("ruby_axe",
+                    RubyAxe::new, properties -> properties.stacksTo(1));
+
+
 
 }

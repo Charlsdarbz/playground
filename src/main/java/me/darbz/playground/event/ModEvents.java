@@ -2,6 +2,8 @@ package me.darbz.playground.event;
 
 import me.darbz.playground.Playground;
 import me.darbz.playground.attachment.ModAttachments;
+import me.darbz.playground.attachment.PlayerData;
+import me.darbz.playground.item.custom.RubyAxe;
 import me.darbz.playground.tests.ObjectiveHUD;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.ServerPlayerConnection;
@@ -47,10 +49,17 @@ public class ModEvents {
     public static void playerTick(PlayerTickEvent.Post event) {
         Player player = event.getEntity();
 
-        if (player.getData(ModAttachments.PLAYER_MANA) < Playground.playerData.getMana())
-            if (Playground.tickCounter % 60 == 0) player.setData(ModAttachments.PLAYER_MANA, player.getData(ModAttachments.PLAYER_MANA) + 4);
+        if (player.getData(ModAttachments.PLAYER_MANA) < PlayerData.MAX_MANA)
+            if (player.tickCount % 60 == 0) player.setData(ModAttachments.PLAYER_MANA, player.getData(ModAttachments.PLAYER_MANA) + 4);
 
-
+        if (!player.level().isClientSide()) {
+            int throwDelay = player.getData(ModAttachments.RUBY_AXE_THROW_DELAY);
+            if (throwDelay > 0) {
+                throwDelay--;
+                player.setData(ModAttachments.RUBY_AXE_THROW_DELAY, throwDelay);
+                if (throwDelay == 0) RubyAxe.releaseThrow(player);
+            }
+        }
     }
 
     @SubscribeEvent

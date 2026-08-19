@@ -26,8 +26,8 @@ import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.NonNull;
 
 public class RubySword extends Item {
-    public static final int MANA_USAGE = 40;
-    public static final int COOLDOWN = 200; // ticks
+    private static final int MANA_USAGE = 40;
+    private static final int COOLDOWN = 200; // ticks
 
     public RubySword(Properties properties) {
         super(properties);
@@ -35,24 +35,8 @@ public class RubySword extends Item {
 
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
-//        int currentMana = Playground.playerData.getMana();
-//
-//        if (currentMana < MANA_USAGE) {
-//            return InteractionResult.FAIL;
-//        }
 
         player.startUsingItem(hand);
-
-//        int remainingMana = (Playground.playerData.getMana() * 100) / currentMana;
-//
-//        player.displayClientMessage(
-//                Component.literal(
-//                        remainingMana + "%" +
-//                                TextUtils.toSmallCaps(" of your mana is remaining")
-//                ),
-//                true
-//        );
-
         return InteractionResult.SUCCESS;
     }
 

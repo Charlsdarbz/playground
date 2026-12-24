@@ -36,7 +36,7 @@ public class ModEvents {
 
         if (!(event.getEntity() instanceof Zombie)) return;
         if (!(event.getSource().getEntity() instanceof ServerPlayer)) return;
-        if (!ObjectiveHUD.objective.equals("kill_10_zombies")) return;
+        if (ObjectiveHUD.objective == null || !ObjectiveHUD.objective.equals("kill_10_zombies")) return;
         if (Playground.zombieKills == 64) return;
         Playground.zombieKills++;
 
@@ -72,7 +72,7 @@ public class ModEvents {
     public static void onBlockMine(BlockEvent.BreakEvent event) {
         if (event.getPlayer().level().isClientSide()) return;
         if (!(event.getPlayer() instanceof ServerPlayer)) return;
-        if (!ObjectiveHUD.objective.equals("mine_64_stone")) return;
+        if (ObjectiveHUD.objective == null || !ObjectiveHUD.objective.equals("mine_64_stone")) return;
         if (!(event.getState().getBlock() == Blocks.STONE)) return;
         if (Playground.stoneMined == 64) return;
 

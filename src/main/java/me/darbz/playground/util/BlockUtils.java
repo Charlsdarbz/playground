@@ -36,7 +36,6 @@ public class BlockUtils {
             }
         }
 
-        // Same as sortedBy { it.location.distanceSquared(centerLocation) }
         blocks.sort(Comparator.comparingDouble(pos ->
                 pos.distSqr(centerPos)
         ));

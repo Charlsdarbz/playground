@@ -32,14 +32,14 @@ public class Playground {
 
 
     public static final boolean DISPLAY_OBJECTIVE_HUD = false;
+    public static final boolean DISPLAY_ANY_HUD_THAT_ARENT_MM_HUD = true;
 
     public static int zombieKills = 0;
     public static int stoneMined = 0;
 
-
-
-
     public static int tickCounter = 0;
+    
+    
     // The constructor for the mod class is the first code that is run when your mod is loaded.
     // FML will recognize some parameter types like IEventBus or ModContainer and pass them in automatically.
     public Playground(IEventBus modEventBus, ModContainer modContainer) {

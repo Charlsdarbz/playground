@@ -30,33 +30,17 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
-/**
- * The axe thrown by {@link me.darbz.playground.item.custom.RubyAxe}. It boomerangs:
- * once it hits something - or after {@link #RETURN_AFTER_TICKS} of flight if it hits
- * nothing - it turns around, homes in on its owner and drops back into the slot it was
- * thrown from. Unlike {@link ThrownRubySword} the return is unconditional rather than
- * driven by a Loyalty enchantment.
- */
 public class ThrownRubyAxe extends AbstractArrow {
 
     private static final float DAMAGE = 9.0F;
-
-    /** Degrees of end-over-end tumble per tick while airborne. */
     private static final float SPIN_PER_TICK = 50.0F;
-
-    /** Ticks of outbound flight before the axe turns around on its own. */
     private static final int RETURN_AFTER_TICKS = 20;
-
-    /** Homing acceleration on the way back - equivalent to a Loyalty III trident. */
     private static final int RETURN_STRENGTH = 3;
 
     private boolean dealtDamage = false;
     private boolean returning = false;
-
-    /** Accumulated tumble angle, held still while the axe is stuck in a block. */
     private float spin;
 
-    /** Hotbar slot to drop back into on arrival; -1 means any free slot. */
     private int returnSlot = -1;
 
     public ThrownRubyAxe(EntityType<? extends ThrownRubyAxe> type, Level level) {
@@ -90,8 +74,6 @@ public class ThrownRubyAxe extends AbstractArrow {
 
         if (owner != null && shouldReturn) {
             if (!this.isAcceptibleReturnOwner()) {
-                // Owner logged out or died - leave the axe on the floor rather than
-                // homing at a player who is not there any more.
                 if (this.level() instanceof ServerLevel serverLevel && this.pickup == Pickup.ALLOWED) {
                     this.spawnAtLocation(serverLevel, this.getPickupItem(), 0.1F);
                 }
@@ -174,10 +156,6 @@ public class ThrownRubyAxe extends AbstractArrow {
 
     }
 
-    /**
-     * Catching the axe puts it back in the slot it was thrown from when that slot is
-     * still free, so it lands in your hand rather than the first gap in your pack.
-     */
     @Override
     protected boolean tryPickup(Player player) {
         if (this.isNoPhysics() && this.ownedBy(player)) {
@@ -202,11 +180,6 @@ public class ThrownRubyAxe extends AbstractArrow {
         }
     }
 
-    /**
-     * A returning axe should not time out mid-flight. Anything else - including an axe
-     * lying around because its owner went offline - despawns normally, so a lost owner
-     * can't leave the entity in the world forever.
-     */
     @Override
     public void tickDespawn() {
         if (!this.returning || this.pickup != Pickup.ALLOWED) {

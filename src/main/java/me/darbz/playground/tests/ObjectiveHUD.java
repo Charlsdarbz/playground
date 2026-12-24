@@ -25,7 +25,7 @@ public class ObjectiveHUD {
     public static String objective;
 
     public static void render(GuiGraphics graphics, int mouseX, int mouseY) {
-        if (!Playground.DISPLAY_OBJECTIVE_HUD) return;
+        if (!Playground.DISPLAY_OBJECTIVE_HUD || !Playground.DISPLAY_ANY_HUD_THAT_ARENT_MM_HUD) return;
         Minecraft mc = Minecraft.getInstance();
         objective = objectives.get(randomNum);
         int remaining = objective.equals("kill_10_zombies") ? 10 - Playground.zombieKills : 64 - Playground.stoneMined;

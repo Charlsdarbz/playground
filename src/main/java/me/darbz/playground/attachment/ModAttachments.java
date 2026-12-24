@@ -23,11 +23,6 @@ public class ModAttachments {
                             .serialize(Codec.INT.fieldOf("mana"))
                             .build()
             );
-
-    /**
-     * Ticks left until the ruby axe leaves the hand mid-animation. Deliberately not
-     * serialized - a wind-up should not survive a relog.
-     */
     public static final Supplier<AttachmentType<Integer>> RUBY_AXE_THROW_DELAY =
             ATTACHMENTS.register(
                     "ruby_axe_throw_delay",

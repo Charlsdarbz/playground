@@ -101,7 +101,6 @@ public class ClientEvents {
 
     public static final Identifier DANCE = Identifier.fromNamespaceAndPath(Playground.MODID, "default_dance");
 
-    /** Squared horizontal speed above which the emote is cancelled. */
     private static final double DANCE_CANCEL_SPEED = 0.003;
 
     private static boolean dancing = false;
@@ -119,7 +118,6 @@ public class ClientEvents {
             toggled = true;
         }
 
-        // Like any self-respecting emote, walking off cancels it.
         boolean moving = mc.player.getDeltaMovement().horizontalDistanceSqr() > DANCE_CANCEL_SPEED;
 
         if (!toggled && !(dancing && moving)) {
